@@ -1,0 +1,84 @@
+### Obtener todos los centros educativos
+GET http://localhost:8080/api/centros-educativos
+
+### Crear un nuevo centro educativo
+POST http://localhost:8080/api/centros-educativos
+Content-Type: application/json
+
+{
+  "codigo_presupuestario": "9998",
+  "nombre": "Centro Educativo de Prueba2",
+  "regional": "Dirección Regional Central2",
+  "correo_institucional": "centro.prueba2@mep.go.cr",
+  "telefono": "2222-9998"
+}
+
+### Listar todos los estudiantes
+GET http://localhost:8080/estudiantes
+
+### Buscar estudiante por identificación (ejemplo, cámbiala si existe)
+GET http://localhost:8080/estudiantes/111870319
+
+### Crear un nuevo estudiante (usando centro_id=1 que existe)
+POST http://localhost:8080/estudiantes
+Content-Type: application/json
+
+{
+    "identificacion": "923456789",
+    "nombre": "Mario González",
+    "correo": "mario@correo.com",
+    "centro_codigo": "4116",
+    "nivel": "10°",
+    "seccion": "C"
+}
+### Eliminar un estudiante por ID (hard delete)
+DELETE http://localhost:8080/estudiantes/5
+
+### Actualizar un estudiante por identificación
+PUT http://localhost:8080/estudiantes/123456789
+Content-Type: application/json
+
+{
+    "nombre": "María González Actualizado",
+    "correo": "maria.gonzalez@correo.com",
+    "centro_codigo": "4125",
+    "nivel": "10°",
+    "seccion": "C"
+}
+
+###
+
+GET http:localhost:8080/api/centros-educativos/20/docentes
+###
+GET http://localhost:8080/docentes
+
+### Buscar por cédula
+GET http://localhost:8080/docentes/12345678
+
+### Crear nuevo docente
+POST http://localhost:8080/docentes
+Content-Type: application/json
+
+{
+    "cedula": "12345678",
+    "nombre": "Juan Pérez",
+    "correo": "juan@mep.go.cr"
+}
+
+### Actualizar docente por cédula (cambiar nombre y correo)
+PUT http://localhost:8080/docentes/12345678
+Content-Type: application/json
+
+{
+    "nombre": "Juan Carlos Pérez S",
+    "correo": "juancarlos@mep.go.com"
+}
+
+### Intentar cambiar cédula por una ya existente
+PUT http://localhost:8080/docentes/12345678
+Content-Type: application/json
+
+{
+    "cedula": "906789123"  // esta cédula ya existe en otro docente no tiene que dejar
+}
+// Devolver error de unicidad.
